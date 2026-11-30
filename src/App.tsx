@@ -42,7 +42,7 @@ export default function App() {
       {/* SpaceX / NVIDIA Neural Synapse Matrix Canvas */}
       <NeuralCanvas />
 
-      {/* Global Navigation Bar with integrated Mission Telemetry */}
+      {/* Global Navigation Bar */}
       <Navbar
         activeSection={activeSection}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}

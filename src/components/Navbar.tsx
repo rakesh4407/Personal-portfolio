@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download, Terminal } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './ui/SocialIcons';
-import TelemetryHUD from './ui/TelemetryHUD';
 import { navItems } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -37,9 +36,6 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
           : 'bg-[#050811]/60 backdrop-blur-md border-b border-white/5'
       }`}
     >
-      {/* SpaceX Mission Telemetry Bar */}
-      <TelemetryHUD onOpenCommandPalette={onOpenCommandPalette || (() => {})} />
-
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <a
