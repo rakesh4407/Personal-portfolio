@@ -62,7 +62,7 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
               key={item}
               type="button"
               onClick={() => handleNavClick(item)}
-              className={`px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-all duration-200 cursor-pointer ${
+              className={`px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeSection === item.toLowerCase()
                   ? 'text-primary-light bg-white/5 shadow-inner'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
@@ -79,8 +79,9 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-primary/10 text-xs font-mono text-gray-300 hover:text-white transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 hover:border-primary/40 bg-white/5 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-xs font-mono text-gray-300 hover:text-white transition-colors cursor-pointer"
               title="Open Command Palette (⌘K)"
+              aria-label="Open Command Palette (Keyboard shortcut: Command or Control + K)"
             >
               <Terminal size={13} className="text-primary-light" />
               <span>⌘K</span>
@@ -90,7 +91,9 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
             href="https://github.com/rakesh4407"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-gray-400 hover:text-white transition-colors"
+            className="p-2 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg transition-colors"
+            aria-label="GitHub Profile (opens in new tab)"
+            title="GitHub"
           >
             <GitHubIcon size={18} />
           </a>
@@ -98,14 +101,17 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
             href="https://linkedin.com/in/rakesh-bca"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 text-gray-400 hover:text-white transition-colors"
+            className="p-2 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg transition-colors"
+            aria-label="LinkedIn Profile (opens in new tab)"
+            title="LinkedIn"
           >
             <LinkedInIcon size={18} />
           </a>
           <a
             href="/Rakesh_G_Resume.pdf"
             download
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary-light border border-primary/20 hover:bg-primary/20 transition-all text-sm font-medium"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary-light border border-primary/20 hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors text-sm font-medium"
+            aria-label="Download Rakesh's Resume PDF"
           >
             <Download size={14} />
             Resume
@@ -114,8 +120,11 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
 
         {/* Mobile Toggle */}
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 text-gray-400 hover:text-white transition-colors"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="lg:hidden p-2 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg transition-colors"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

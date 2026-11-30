@@ -83,10 +83,10 @@ export default function Contact() {
   ];
 
   const inputClasses = (field: string) =>
-    `w-full bg-white/5 border rounded-xl px-4 py-3 text-white placeholder-gray-500 outline-none transition-all duration-200 ${
+    `w-full bg-white/5 border rounded-xl px-4 py-3 text-white placeholder-gray-500 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 ${
       errors[field]
-        ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-        : 'border-white/10 focus:border-primary focus:ring-1 focus:ring-primary'
+        ? 'border-red-500/50 focus-visible:ring-red-500'
+        : 'border-white/10 focus-visible:border-primary focus-visible:ring-primary'
     }`;
 
   return (
@@ -182,42 +182,52 @@ export default function Contact() {
                     <div>
                       <input
                         type="text"
+                        name="name"
+                        autoComplete="name"
                         placeholder="Your Name"
                         required
                         value={form.name}
                         onChange={(e) => { setForm({ ...form, name: e.target.value }); clearError('name'); }}
                         className={inputClasses('name')}
                         aria-label="Your name"
+                        aria-invalid={Boolean(errors.name)}
                       />
-                      {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
+                      {errors.name && <p role="alert" aria-live="polite" className="text-red-400 text-xs mt-1">{errors.name}</p>}
                     </div>
                     <div>
                       <input
                         type="email"
+                        name="email"
+                        autoComplete="email"
+                        spellCheck={false}
                         placeholder="Your Email"
                         required
                         value={form.email}
                         onChange={(e) => { setForm({ ...form, email: e.target.value }); clearError('email'); }}
                         className={inputClasses('email')}
                         aria-label="Your email"
+                        aria-invalid={Boolean(errors.email)}
                       />
-                      {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+                      {errors.email && <p role="alert" aria-live="polite" className="text-red-400 text-xs mt-1">{errors.email}</p>}
                     </div>
                   </div>
                   <div>
                     <input
                       type="text"
+                      name="subject"
                       placeholder="Subject"
                       required
                       value={form.subject}
                       onChange={(e) => { setForm({ ...form, subject: e.target.value }); clearError('subject'); }}
                       className={inputClasses('subject')}
                       aria-label="Subject"
+                      aria-invalid={Boolean(errors.subject)}
                     />
-                    {errors.subject && <p className="text-red-400 text-xs mt-1">{errors.subject}</p>}
+                    {errors.subject && <p role="alert" aria-live="polite" className="text-red-400 text-xs mt-1">{errors.subject}</p>}
                   </div>
                   <div>
                     <textarea
+                      name="message"
                       placeholder="Your Message"
                       required
                       rows={5}
@@ -225,19 +235,20 @@ export default function Contact() {
                       onChange={(e) => { setForm({ ...form, message: e.target.value }); clearError('message'); }}
                       className={`${inputClasses('message')} resize-none`}
                       aria-label="Your message"
+                      aria-invalid={Boolean(errors.message)}
                     />
-                    {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
+                    {errors.message && <p role="alert" aria-live="polite" className="text-red-400 text-xs mt-1">{errors.message}</p>}
                   </div>
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold transition-all duration-200 shadow-lg shadow-primary/25"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold transition-colors duration-200 shadow-lg shadow-primary/25 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer"
                   >
                     <Send size={16} />
-                    {status === 'submitting' ? 'Sending...' : formspreeEndpoint ? 'Send Message' : 'Compose Email'}
+                    {status === 'submitting' ? 'Sending…' : formspreeEndpoint ? 'Send Message' : 'Compose Email'}
                   </button>
                   {!formspreeEndpoint && (
-                    <p className="text-xs text-gray-600 text-center">
+                    <p className="text-xs text-gray-500 text-center">
                       This will open your email client with the message pre-filled.
                     </p>
                   )}

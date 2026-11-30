@@ -29,7 +29,7 @@ export default function GlassCard({
   };
 
   const baseClasses =
-    'relative overflow-hidden glass-card rounded-2xl p-6 transition-all duration-300';
+    'relative overflow-hidden glass-card rounded-2xl p-6 transition-[background-color,border-color,box-shadow,transform] duration-300';
   const hoverClasses = hover
     ? 'hover:bg-white/[0.08] hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10'
     : '';

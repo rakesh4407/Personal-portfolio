@@ -47,14 +47,15 @@ export default function Projects() {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                aria-pressed={isSelected}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none cursor-pointer ${
                   isSelected
                     ? 'bg-primary text-white shadow-lg shadow-primary/25 border border-primary-light/40'
                     : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-white/5'
                 }`}
               >
                 <span>{cat}</span>
-                <span className={`text-[11px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-gray-500'}`}>
+                <span className={`text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${isSelected ? 'bg-white/20 text-white' : 'bg-white/5 text-gray-500'}`}>
                   {count}
                 </span>
               </button>
@@ -202,7 +203,8 @@ export default function Projects() {
                       <button
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : project.id)}
-                        className="flex items-center gap-1 text-xs font-medium text-primary-light hover:text-white transition-colors mb-3 self-start cursor-pointer"
+                        aria-expanded={isExpanded}
+                        className="flex items-center gap-1 text-xs font-medium text-primary-light hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded px-1.5 py-0.5 transition-colors mb-3 self-start cursor-pointer"
                       >
                         {isExpanded ? 'Hide' : 'View'} Solution & Details
                         {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -250,7 +252,8 @@ export default function Projects() {
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-300 hover:text-white hover:bg-primary hover:border-primary transition-all self-start shadow-sm"
+                          aria-label={`View code for ${project.title} on GitHub (opens in new tab)`}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-300 hover:text-white hover:bg-primary hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors self-start shadow-sm"
                         >
                           <ExternalLink size={14} /> View Code
                         </a>

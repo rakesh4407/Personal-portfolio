@@ -38,7 +38,7 @@ export default function Skills() {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {skill.items.map((item) => (
-                      <span key={item} className="px-3 py-1.5 rounded-full bg-white/5 text-sm text-gray-300 border border-white/10 hover:border-primary/40 hover:text-primary-light transition-all duration-200">
+                      <span key={item} className="px-3 py-1.5 rounded-full bg-white/5 text-sm text-gray-300 border border-white/10 hover:border-primary/40 hover:text-primary-light transition-colors duration-200">
                         {item}
                       </span>
                     ))}

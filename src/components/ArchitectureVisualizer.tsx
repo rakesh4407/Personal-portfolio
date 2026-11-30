@@ -234,8 +234,11 @@ export default function ArchitectureVisualizer() {
                 <div key={node.title} className="relative">
                   <button
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Phase 0${idx + 1}: ${node.title}`}
                     onClick={() => setActiveNodeIdx(idx)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer h-full flex flex-col justify-between ${
+                    className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer h-full flex flex-col justify-between focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                       isActive
                         ? 'bg-primary/15 border-primary shadow-lg shadow-primary/15'
                         : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/5'

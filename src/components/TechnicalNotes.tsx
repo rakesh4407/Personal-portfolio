@@ -161,7 +161,8 @@ export default function TechnicalNotes() {
                   <button
                     type="button"
                     onClick={() => setExpandedId(isExpanded ? null : art.id)}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 hover:bg-primary/20 text-xs font-mono text-primary-light hover:text-white transition-all cursor-pointer"
+                    aria-expanded={isExpanded}
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 hover:bg-primary/20 text-xs font-mono text-primary-light hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors cursor-pointer"
                   >
                     <span>{isExpanded ? 'Collapse Log' : 'Read Full Engineering Log'}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}

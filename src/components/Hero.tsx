@@ -65,7 +65,7 @@ export default function Hero() {
               <a
                 href="#projects"
                 onClick={(e) => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-blue-600 text-white font-semibold transition-all shadow-lg shadow-primary/20 text-sm"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-blue-600 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-white font-semibold transition-colors shadow-lg shadow-primary/20 text-sm"
               >
                 Explore Projects
                 <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -73,7 +73,7 @@ export default function Hero() {
               <a
                 href="/Rakesh_G_Resume.pdf"
                 download
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 font-semibold transition-all text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none font-semibold transition-colors text-sm"
               >
                 <Download size={16} />
                 Download Resume
@@ -81,20 +81,35 @@ export default function Hero() {
             </motion.div>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-3">
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all" title="GitHub">
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors"
+                title="GitHub"
+                aria-label="GitHub Profile (opens in new tab)"
+              >
                 <GitHubIcon size={18} />
               </a>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all" title="LinkedIn">
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors"
+                title="LinkedIn"
+                aria-label="LinkedIn Profile (opens in new tab)"
+              >
                 <LinkedInIcon size={18} />
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 text-xs font-medium transition-all"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none text-xs font-medium transition-colors"
                 title="Copy email to clipboard"
+                aria-label="Copy email address to clipboard"
               >
                 {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} className="text-primary-light" />}
-                <span>{copied ? 'Email Copied!' : 'Copy Email'}</span>
+                <span aria-live="polite">{copied ? 'Email Copied!' : 'Copy Email'}</span>
               </button>
             </motion.div>
           </motion.div>
@@ -115,6 +130,7 @@ export default function Hero() {
                     alt="Rakesh G — Data Analyst & AI Student"
                     className="w-72 sm:w-80 lg:w-[22rem] h-auto aspect-square object-cover object-top select-none"
                     loading="eager"
+                    fetchPriority="high"
                     width={352}
                     height={352}
                   />
@@ -139,23 +155,23 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="mt-14 sm:mt-18 pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-4"
         >
-          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-bold font-heading gradient-text">9.22<span className="text-sm font-normal text-gray-400">/10</span></div>
+          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-colors">
+            <div className="text-2xl sm:text-3xl font-bold font-heading gradient-text tabular-nums">9.22<span className="text-sm font-normal text-gray-400">/10</span></div>
             <div className="text-xs uppercase tracking-wider text-gray-400 mt-1 font-medium">Academic CGPA</div>
             <div className="text-[11px] text-gray-500 mt-0.5">Top Tier Performance</div>
           </div>
-          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-bold font-heading text-white">4+</div>
+          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-colors">
+            <div className="text-2xl sm:text-3xl font-bold font-heading text-white tabular-nums">4+</div>
             <div className="text-xs uppercase tracking-wider text-gray-400 mt-1 font-medium">Core Projects</div>
             <div className="text-[11px] text-gray-500 mt-0.5">ML, Analytics & Full-Stack</div>
           </div>
-          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-bold font-heading gradient-text">7,000+</div>
+          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-colors">
+            <div className="text-2xl sm:text-3xl font-bold font-heading gradient-text tabular-nums">7,000+</div>
             <div className="text-xs uppercase tracking-wider text-gray-400 mt-1 font-medium">Records Modeled</div>
             <div className="text-[11px] text-gray-500 mt-0.5">Customer Churn Analytics</div>
           </div>
-          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-all">
-            <div className="text-2xl sm:text-3xl font-bold font-heading text-white">1 Year</div>
+          <div className="glass-card p-4 rounded-xl border border-white/5 text-center sm:text-left hover:border-primary/30 transition-colors">
+            <div className="text-2xl sm:text-3xl font-bold font-heading text-white tabular-nums">1 Year</div>
             <div className="text-xs uppercase tracking-wider text-gray-400 mt-1 font-medium">Internship</div>
             <div className="text-[11px] text-gray-500 mt-0.5">The SSL Lock</div>
           </div>

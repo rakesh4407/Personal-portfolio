@@ -129,7 +129,7 @@ export default function ModelSimulator() {
                     <label htmlFor={tenureInputId} className="text-xs font-mono uppercase tracking-wider text-gray-400 cursor-pointer">
                       Customer Tenure
                     </label>
-                    <span className="text-xs font-mono font-bold text-primary-light bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
+                    <span className="text-xs font-mono font-bold text-primary-light bg-primary/10 px-2 py-0.5 rounded border border-primary/20 tabular-nums">
                       {tenure} {tenure === 1 ? 'Month' : 'Months'}
                     </span>
                   </div>
@@ -138,11 +138,16 @@ export default function ModelSimulator() {
                     type="range"
                     min="1"
                     max="72"
+                    aria-label="Customer Tenure in Months"
+                    aria-valuenow={tenure}
+                    aria-valuemin={1}
+                    aria-valuemax={72}
+                    aria-valuetext={`${tenure} months`}
                     value={tenure}
                     onChange={(e) => setTenure(Number(e.target.value))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   />
-                  <div className="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-gray-500 font-mono mt-1 tabular-nums">
                     <span>1 mo (High Risk)</span>
                     <span>36 mos</span>
                     <span>72 mos (Loyal)</span>
@@ -155,7 +160,7 @@ export default function ModelSimulator() {
                     <label htmlFor={chargesInputId} className="text-xs font-mono uppercase tracking-wider text-gray-400 cursor-pointer">
                       Monthly Spend
                     </label>
-                    <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">
+                    <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 tabular-nums">
                       ${monthlyCharges}/month
                     </span>
                   </div>
@@ -164,11 +169,16 @@ export default function ModelSimulator() {
                     type="range"
                     min="20"
                     max="120"
+                    aria-label="Monthly Spend in Dollars"
+                    aria-valuenow={monthlyCharges}
+                    aria-valuemin={20}
+                    aria-valuemax={120}
+                    aria-valuetext={`$${monthlyCharges} per month`}
                     value={monthlyCharges}
                     onChange={(e) => setMonthlyCharges(Number(e.target.value))}
-                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                    className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-400 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   />
-                  <div className="flex justify-between text-[10px] text-gray-500 font-mono mt-1">
+                  <div className="flex justify-between text-[10px] text-gray-500 font-mono mt-1 tabular-nums">
                     <span>$20 (Basic)</span>
                     <span>$70 (Standard)</span>
                     <span>$120 (Enterprise)</span>
@@ -265,7 +275,7 @@ export default function ModelSimulator() {
                         key={riskPercent}
                         initial={{ scale: 0.85, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        className="text-6xl sm:text-7xl font-bold font-heading tracking-tight mb-2"
+                        className="text-6xl sm:text-7xl font-bold font-heading tracking-tight mb-2 tabular-nums"
                       >
                         <span className={tier.color}>{riskPercent}</span>
                         <span className="text-2xl text-gray-500 font-light">%</span>
@@ -288,7 +298,7 @@ export default function ModelSimulator() {
                       </div>
 
                       {/* Key Explainability Factors */}
-                      <div className="text-left space-y-2 text-xs font-mono text-gray-400 bg-white/[0.02] p-3 rounded-xl border border-white/5">
+                      <div className="text-left space-y-2 text-xs font-mono text-gray-400 bg-white/[0.02] p-3 rounded-xl border border-white/5 tabular-nums">
                         <div className="text-[10px] text-gray-500 uppercase tracking-wider mb-1 font-semibold">
                           Top Risk Drivers (Feature Impact)
                         </div>

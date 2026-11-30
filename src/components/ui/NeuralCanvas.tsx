@@ -63,6 +63,8 @@ export default function NeuralCanvas() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
@@ -89,24 +91,26 @@ export default function NeuralCanvas() {
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Mouse interaction (gentle repulsion)
-        const dx = p.x - mouse.x;
-        const dy = p.y - mouse.y;
-        const distToMouse = Math.hypot(dx, dy);
+        if (!prefersReducedMotion) {
+          // Mouse interaction (gentle repulsion)
+          const dx = p.x - mouse.x;
+          const dy = p.y - mouse.y;
+          const distToMouse = Math.hypot(dx, dy);
 
-        if (distToMouse < mouseRadius && distToMouse > 0) {
-          const force = (1 - distToMouse / mouseRadius) * 1.5;
-          p.x += (dx / distToMouse) * force;
-          p.y += (dy / distToMouse) * force;
+          if (distToMouse < mouseRadius && distToMouse > 0) {
+            const force = (1 - distToMouse / mouseRadius) * 1.5;
+            p.x += (dx / distToMouse) * force;
+            p.y += (dy / distToMouse) * force;
+          }
+
+          // Standard motion
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Bounce at boundaries
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
         }
-
-        // Standard motion
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Bounce at boundaries
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
 
         // Draw node
         ctx.beginPath();
@@ -118,7 +122,9 @@ export default function NeuralCanvas() {
         ctx.shadowBlur = 0;
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
