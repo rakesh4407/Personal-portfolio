@@ -13,6 +13,7 @@ export function useActiveSection() {
       'projects',
       'notes',
       'education',
+      'achievements',
       'contact',
     ];
 

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { GraduationCap, Calendar, MapPin } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
 import GlassCard from './ui/GlassCard';
@@ -7,6 +7,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Education() {
   const { ref, controls } = useScrollReveal();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section id="education" className="py-24 relative scroll-mt-24">
@@ -55,10 +56,10 @@ export default function Education() {
               </p>
               <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden">
                 <motion.div
-                  initial={{ width: 0 }}
+                  initial={shouldReduceMotion ? { width: '92.2%' } : { width: 0 }}
                   whileInView={{ width: '92.2%' }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.5, ease: 'easeOut', delay: 0.3 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 1.5, ease: 'easeOut', delay: 0.3 }}
                   className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
                 />
               </div>

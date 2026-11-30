@@ -1,22 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { useActiveSection } from './hooks/useActiveSection';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
-import ArchitectureVisualizer from './components/ArchitectureVisualizer';
-import ModelSimulator from './components/ModelSimulator';
 import Projects from './components/Projects';
-import TechnicalNotes from './components/TechnicalNotes';
 import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Learning from './components/Learning';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
-import NeuralCanvas from './components/ui/NeuralCanvas';
-import CommandPalette from './components/ui/CommandPalette';
+
+const ArchitectureVisualizer = lazy(() => import('./components/ArchitectureVisualizer'));
+const ModelSimulator = lazy(() => import('./components/ModelSimulator'));
+const TechnicalNotes = lazy(() => import('./components/TechnicalNotes'));
+const NeuralCanvas = lazy(() => import('./components/ui/NeuralCanvas'));
+const CommandPalette = lazy(() => import('./components/ui/CommandPalette'));
 
 export default function App() {
   const activeSection = useActiveSection();
@@ -40,7 +41,9 @@ export default function App() {
       </a>
 
       {/* SpaceX / NVIDIA Neural Synapse Matrix Canvas */}
-      <NeuralCanvas />
+      <Suspense fallback={null}>
+        <NeuralCanvas />
+      </Suspense>
 
       {/* Global Navigation Bar */}
       <Navbar
@@ -54,12 +57,18 @@ export default function App() {
         <Skills />
         <Experience />
         {/* System Architectures & Pipeline Blueprints */}
-        <ArchitectureVisualizer />
+        <Suspense fallback={null}>
+          <ArchitectureVisualizer />
+        </Suspense>
         {/* NVIDIA AI Lab / Live Model Inference Playground */}
-        <ModelSimulator />
+        <Suspense fallback={null}>
+          <ModelSimulator />
+        </Suspense>
         <Projects />
         {/* Engineering Logs & Case Studies */}
-        <TechnicalNotes />
+        <Suspense fallback={null}>
+          <TechnicalNotes />
+        </Suspense>
         <Education />
         <Achievements />
         <Learning />
@@ -70,10 +79,12 @@ export default function App() {
       <BackToTop />
 
       {/* Global Command Palette (⌘K) */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-      />
+      <Suspense fallback={null}>
+        <CommandPalette
+          isOpen={isCommandPaletteOpen}
+          onClose={() => setIsCommandPaletteOpen(false)}
+        />
+      </Suspense>
     </div>
   );
 }

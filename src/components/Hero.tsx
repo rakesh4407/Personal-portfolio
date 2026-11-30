@@ -32,7 +32,7 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 pt-6 sm:pt-8 lg:pt-10 pb-10 sm:pb-14 w-full">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Text */}
-          <motion.div variants={container} initial="hidden" animate="visible" className="lg:col-span-7 order-2 lg:order-1">
+          <motion.div variants={container} initial="hidden" animate="visible" className="lg:col-span-7 order-1">
             <motion.div variants={item} className="flex flex-wrap gap-2 mb-4">
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300">
                 <MapPin size={13} className="text-primary-light" /> {personalInfo.location}
@@ -43,7 +43,8 @@ export default function Hero() {
             </motion.div>
 
             <motion.h1 variants={item} className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-bold font-heading leading-[1.12] mb-5 tracking-tight">
-              <span className="text-white">Building Intelligent Systems Through </span>
+              <span className="text-white">Building Intelligent</span><br className="hidden sm:inline" />{' '}
+              <span className="text-white">Systems Through</span><br className="hidden sm:inline" />{' '}
               <span className="gradient-text">AI, Data & Engineering.</span>
             </motion.h1>
 
@@ -70,11 +71,12 @@ export default function Hero() {
               </a>
               <a
                 href="/Rakesh_G_Resume.pdf"
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-gray-300 hover:text-white hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none font-semibold transition-colors text-sm"
               >
                 <Download size={16} />
-                Download Resume
+                View Resume
               </a>
             </motion.div>
 
@@ -117,7 +119,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end items-center"
+            className="lg:col-span-5 order-2 flex justify-center lg:justify-end items-center"
           >
             <div className="relative">
               <div className="absolute -inset-3 sm:-inset-4 bg-gradient-to-br from-primary/30 to-accent/30 rounded-3xl blur-2xl pointer-events-none" />

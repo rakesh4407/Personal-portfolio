@@ -193,6 +193,7 @@ export const navItems = [
   'Projects',
   'Notes',
   'Education',
+  'Achievements',
   'Contact',
 ] as const;
 

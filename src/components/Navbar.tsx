@@ -58,7 +58,7 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
               key={item}
               type="button"
               onClick={() => handleNavClick(item)}
-              className={`px-2.5 xl:px-3.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              className={`px-2 xl:px-2.5 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                 activeSection === item.toLowerCase()
                   ? 'text-primary-light bg-white/5 shadow-inner'
                   : 'text-gray-400 hover:text-white hover:bg-white/5'
@@ -105,9 +105,10 @@ export default function Navbar({ activeSection, onOpenCommandPalette }: NavbarPr
           </a>
           <a
             href="/Rakesh_G_Resume.pdf"
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary-light border border-primary/20 hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none transition-colors text-sm font-medium"
-            aria-label="Download Rakesh's Resume PDF"
+            aria-label="View Rakesh's Resume PDF (opens in new tab)"
           >
             <Download size={14} />
             Resume

@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { motion } from 'framer-motion';
 import { Code2, BarChart3, PieChart, Brain, Sparkles, Server } from 'lucide-react';
 import SectionHeading from './ui/SectionHeading';
@@ -5,7 +6,7 @@ import GlassCard from './ui/GlassCard';
 import { skills } from '../data/portfolioData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+const iconMap: Record<string, ComponentType<{ size?: number; className?: string }>> = {
   Code2, BarChart3, PieChart, Brain, Sparkles, Server,
 };
 
